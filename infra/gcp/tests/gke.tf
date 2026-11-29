@@ -118,6 +118,7 @@ module "prow_build" {
   network                      = module.vpc.network_name
   subnetwork                   = module.vpc.subnets["us-central1/prow-subnet-01"].name
   ip_range_pods                = "prow-build-pods"
+  additional_ip_range_pods     = ["prow-build-pods-v2"]
   ip_range_services            = "prow-build-services"
   http_load_balancing          = true
   network_policy               = false
@@ -163,7 +164,9 @@ module "prow_build" {
       location_policy    = "BALANCED"
     },
     {
-      name                              = "testing-pool-v1"
+      # The larger Pod range provides headroom for concurrent CI jobs.
+      name                              = "testing-pool-v2"
+      pod_range                         = "prow-build-pods-v2"
       machine_type                      = "c4d-standard-16-lssd"
       node_locations                    = "us-central1-a,us-central1-b,us-central1-c,us-central1-f"
       min_count                         = 0
@@ -186,7 +189,7 @@ module "prow_build" {
       environment = "production"
     }
 
-    testing-pool-v1 = {
+    testing-pool-v2 = {
       type = "testing"
     }
 
