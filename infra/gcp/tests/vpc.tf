@@ -27,6 +27,11 @@ module "vpc" {
         ip_cidr_range = "10.250.64.0/20"
       },
       {
+        # 128 per-node /24 blocks, including autoscaling and upgrade headroom.
+        range_name    = "prow-build-pods-v2"
+        ip_cidr_range = "10.251.0.0/17"
+      },
+      {
         range_name    = "prow-services"
         ip_cidr_range = "10.250.128.0/20"
       },
