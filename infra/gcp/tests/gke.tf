@@ -164,9 +164,10 @@ module "prow_build" {
       location_policy    = "BALANCED"
     },
     {
-      # The larger Pod range provides headroom for concurrent CI jobs.
-      name                              = "testing-pool-v2"
+      # 32 Pods per node reserves a /26 instead of the default /24.
+      name                              = "testing-pool-v1"
       pod_range                         = "prow-build-pods-v2"
+      max_pods_per_node                 = 32
       machine_type                      = "c4d-standard-16-lssd"
       node_locations                    = "us-central1-a,us-central1-b,us-central1-c,us-central1-f"
       min_count                         = 0
@@ -189,7 +190,7 @@ module "prow_build" {
       environment = "production"
     }
 
-    testing-pool-v2 = {
+    testing-pool-v1 = {
       type = "testing"
     }
 
