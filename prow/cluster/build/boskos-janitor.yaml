@@ -34,7 +34,7 @@ spec:
       terminationGracePeriodSeconds: 300
       containers:
       - name: boskos-janitor
-        image: gcr.io/k8s-staging-boskos/janitor:v20261201-8a4fe57
+        image: gcr.io/k8s-staging-boskos/janitor:v20261212-06a8218
         args:
         - --resource-type=gke-project
         - --pool-size=10
