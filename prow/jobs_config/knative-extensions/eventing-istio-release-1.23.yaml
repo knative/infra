@@ -6,7 +6,7 @@
 # #############################################################################
 branches:
 - release-1.23
-image: us-docker.pkg.dev/knative-tests/images/prow-tests:v20261214-dbeeb4f3f
+image: us-docker.pkg.dev/knative-tests/images/prow-tests:v20261220-f00c47a2a
 jobs:
 - command:
   - runner.sh
