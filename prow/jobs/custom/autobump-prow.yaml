@@ -19,7 +19,7 @@ periodics:
       report_template: '"The autobump-prow periodic job fails, check the log: <{{.Status.URL}}|View logs>"'
   spec:
     containers:
-    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261210-6e8f2cf1a
+    - image: us-docker.pkg.dev/k8s-infra-prow/images/generic-autobumper:v20261218-2682b4527
       command:
       - generic-autobumper
       args:

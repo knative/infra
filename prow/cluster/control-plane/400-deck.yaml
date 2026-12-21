@@ -38,7 +38,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
       - name: deck
-        image: us-docker.pkg.dev/k8s-infra-prow/images/deck:v20261210-6e8f2cf1a
+        image: us-docker.pkg.dev/k8s-infra-prow/images/deck:v20261218-2682b4527
         args:
         - --hook-url=http://hook:8888/plugin-help
         - --tide-url=http://tide/

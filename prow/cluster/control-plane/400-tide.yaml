@@ -51,7 +51,7 @@ spec:
       serviceAccountName: "tide"
       containers:
       - name: tide
-        image: us-docker.pkg.dev/k8s-infra-prow/images/tide:v20261210-6e8f2cf1a
+        image: us-docker.pkg.dev/k8s-infra-prow/images/tide:v20261218-2682b4527
         args:
         - --config-path=/etc/config/config.yaml
         - --job-config-path=/etc/job-config
