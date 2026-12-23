@@ -1,7 +1,7 @@
 org: knative-extensions
 repo: kn-plugin-quickstart
 branches: [main]
-image: us-docker.pkg.dev/knative-tests/images/prow-tests:v20261220-f00c47a2a
+image: us-docker.pkg.dev/knative-tests/images/prow-tests:v20261222-3f7aedc49
 
 jobs:
   - name: build-tests
