@@ -7,7 +7,7 @@
 branches:
 - release-1.24
 cluster: prow-build
-image: us-docker.pkg.dev/knative-tests/images/prow-tests:v20261220-f00c47a2a
+image: us-docker.pkg.dev/knative-tests/images/prow-tests:v20261222-3f7aedc49
 jobs:
 - command:
   - runner.sh
