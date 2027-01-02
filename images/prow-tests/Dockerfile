@@ -25,6 +25,7 @@ ARG JAVA_VERSION=21
 ARG PROTOC_VERSION=3.17.0
 ARG TFENV_VERSION=v2.2.3
 ARG KOPS_VERSION=v1.25.0
+ARG KO_VERSION=v0.19.2
 ARG CHART_RELEASER_VERSION=1.6.0
 ARG HELM_VERSION=v4.3.1
 ARG NODE_VERSION=20.17.0
@@ -93,6 +94,18 @@ RUN curl -fsSL "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/${TARGETA
 # kops
 RUN curl -fsSL https://github.com/kubernetes/kops/releases/download/${KOPS_VERSION}/kops-linux-${TARGETARCH} -o /usr/local/bin/kops && \
     chmod +x /usr/local/bin/kops
+
+# ko: use the release binary rather than building with the image's Go toolchain.
+RUN set -eu; \
+    case "${TARGETARCH}" in amd64) ko_arch=x86_64 ;; 386) ko_arch=i386 ;; *) ko_arch="${TARGETARCH}" ;; esac; \
+    archive="ko_${KO_VERSION#v}_Linux_${ko_arch}.tar.gz"; \
+    tmpdir="$(mktemp -d)"; \
+    cd "${tmpdir}"; \
+    curl -fsSLO "https://github.com/ko-build/ko/releases/download/${KO_VERSION}/${archive}"; \
+    curl -fsSLO "https://github.com/ko-build/ko/releases/download/${KO_VERSION}/checksums.txt"; \
+    sha256sum --check --ignore-missing checksums.txt; \
+    tar xzf "${archive}" -C /usr/local/bin ko; \
+    rm -rf "${tmpdir}"
 
 # helm
 RUN curl -fsSL https://get.helm.sh/helm-${HELM_VERSION}-linux-${TARGETARCH}.tar.gz -o /tmp/helm-${HELM_VERSION}-linux-${TARGETARCH}.tar.gz && \
@@ -207,7 +220,6 @@ FROM external-go-latest AS external-go-gets
 ARG KUBETEST2_VERSION=d306c412d528f0a5dda4b6bd1c7550a905f5edb9
 ARG KUBETEST2_KOPS_VERSION=9b957a1d6189ee612506c9b6dc5b8b1a19e9c2aa # v1.25.0 release
 ARG KIND_VERSION=v0.31.0
-ARG KO_VERSION=v0.18.0
 ARG PROTOC_GEN_GO_VERSION=v1.28.0
 ARG PROTOC_GEN_GOGOFASTER_VERSION=v1.3.2
 ARG GOTESTSUM_VERSION=v1.13.0
@@ -226,7 +238,6 @@ ENV GOTOOLCHAIN=local
 
 # Extra tools through go install
 # These run using the golang image version of Go, not any defined by `gvm`
-RUN go install github.com/google/ko@${KO_VERSION}
 RUN go install github.com/boz/kail/cmd/kail@${KAIL_VERSION}
 RUN go install github.com/stern/stern@${STERN_VERSION}
 RUN go install gotest.tools/gotestsum@${GOTESTSUM_VERSION}
